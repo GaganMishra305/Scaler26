@@ -1,0 +1,33 @@
+name: dep-vuln-triage
+version: "1.0.0"
+description: >
+  OpenEnv environment for Python dependency vulnerability triage.
+  An AI agent learns to identify and fix CVEs in requirements.txt
+  by proposing version upgrades while navigating transitive dependency conflicts.
+author: Gagan Mishra
+tags:
+  - openenv
+  - security
+  - dependencies
+  - vulnerability
+  - real-world
+tasks:
+  - id: task_easy
+    difficulty: easy
+    description: Fix a single CVE in requests==2.28.0
+  - id: task_medium
+    difficulty: medium
+    description: Fix 3 CVEs across requests, pillow, cryptography with transitive conflict
+  - id: task_hard
+    difficulty: hard
+    description: Full audit — 6 CVEs across 5 packages with 3 transitive conflicts
+endpoints:
+  reset: POST /reset
+  step: POST /step
+  state: GET /state
+  health: GET /health
+  tasks: GET /tasks
+  grader: GET /grader
+  baseline: POST /baseline
+hardware: cpu-basic
+sdk: docker
